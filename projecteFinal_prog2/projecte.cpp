@@ -24,7 +24,7 @@ public:
     // = 0 impedeix que la classe Artista es pugui instanciar directament i s'hagi de programar a partir de les classes filles.
     virtual void executarActuacio() const = 0;
 
-    // GETTERS, mètodes que només llegeixen dades, no les modifica.
+    // GETTERS, (const) mètodes que només llegeixen dades, no les modifica.
     string getNom() const {
         return nom;
     }
@@ -37,6 +37,14 @@ public:
         return id;
     }
 
+    //SETTERS, per poder modificar la info de l'artista des del main
+    void setNom(string n) {
+        nom = n;
+    }
+    void setEdat(int e) {
+        if (e > 0)
+            edat = e;
+    }
 };
 
 
@@ -55,6 +63,11 @@ public:
     // GETTER
     string getTipusPallasso() const {
         return tipusPallasso;
+    }
+
+    //SETTER
+    void setTipusPallasso(string tP) {
+        tipusPallasso = tP;
     }
 
     // POLIMORFISME override = sobreescriu
@@ -87,9 +100,14 @@ public:
     // CONSTRUCTOR
     Malabarista(string n, int e, int i, string oM) : Artista(n, e, i), objectesMalabars(oM) {};
 
-    // Getter
+    // GETTER
     string getObjectesMalabars() const {
         return objectesMalabars;
+    }
+
+    //SETTER
+    void setObjectesMalabars(string oM) {
+        objectesMalabars = oM;
     }
 
     // POLIMORFISME override = sobreescriu
@@ -139,10 +157,8 @@ public:
     void executar() const {
 
         cout << "Actuacio: " << nom << endl;
-
-        if (artista != nullptr) {
-            artista->executarActuacio();
-        }
+        artista->executarActuacio();
+        
     }
 };
 
@@ -152,7 +168,7 @@ class Entrada {
 private:
     int idEntrada;
     int edatComprador;
-    int quantitatEntrades;
+    int quantitatEntrades; 
     float preuTotal;
 
 public:
@@ -184,7 +200,7 @@ public:
         cout << " ENTRADA: " << idEntrada << endl;
         cout << " Edat del comprador: " << edatComprador << endl;
         cout << " Quantitat entrades: " << quantitatEntrades << endl;
-        cout << "Preu total: " << preuTotal << " €" << endl;
+        cout << " Preu total: " << preuTotal << " EUR" << endl;
     }
 
 };
@@ -193,26 +209,32 @@ public:
 // CLASSE ESPECTACLE
 class Espectacle {
 private:
+
+    // dedes bàsiques
     string nom;
     string descripcio;
     int durada;
     string data;
-    int capacitatEntrades;
-    int entradesVenudes;
 
-    vector<Actuacio> actuacions;
-    vector<Entrada> entrades;
+    // per controlar el preu
+    // un booleà true/false, si es TRUE (cap de setmana) = 18 eur; false (entre setmana) = 15eur.
+    bool esCapSetmana;
 
-    // Permet que Circ accedeixi a les actuacions privades
-    // per comprovar si un artista encara hi participa.
-    friend class Circ;
+    //per al control de l'aforamnet
+    int capacitatEntrades; // num de butaques totals que te la carpa
+    int entradesVenudes; // quantes butaques s'han venut (comença a 0)
+    int comptadorEntrades; // contador que posa numero de tiquet a cada entrada venuda. (comença amb 1)
+
+    // COMPOSICIO 1 : n
+    vector<Actuacio> actuacions; // llista de les actuacions que es fan en cada espectacle
+    vector<Entrada> entrades; // llista de totes les entrades veudes en l'espectacle
 
 public:
 
     // CONSTRUCTOR
-    Espectacle(string n, string d, int du, string dat, int c)
-        : nom(n), descripcio(d), durada(du), data(dat),
-        capacitatEntrades(c), entradesVenudes(0) {
+    Espectacle(string n, string d, int du, string dat, bool capSetmana, int c)
+        : nom(n), descripcio(d), durada(du), data(dat), esCapSetmana(capSetmana),
+        capacitatEntrades(c), entradesVenudes(0), comptadorEntrades(1) {
     }
 
     // GETTERS
@@ -232,12 +254,30 @@ public:
         return data;
     }
 
+    bool getEsCapSetmana() const {
+        return esCapSetmana;
+    }
+
     int getCapacitatEntrades() const {
         return capacitatEntrades;
     }
 
     int getEntradesVenudes() const {
         return entradesVenudes;
+    }
+
+    //SETTERS per poder modificar les dades de l'espectacle 
+
+    void setData(string dat, bool capSetmana) {
+        data = dat;
+        esCapSetmana = capSetmana;
+    }
+
+    void setCapacitatEntrades(int c) {
+        //comporvem que abans de modificar l'aformanet, aquest no sigui inferior a les entrades ja venudes
+        if (c >= entradesVenudes) {
+            capacitatEntrades = c;
+        }
     }
 
     // Calcula les entrades que encara queden disponibles.
@@ -255,6 +295,16 @@ public:
         entrades.push_back(e);
     }
 
+    //Comprova si un artisat concret participa en alguna actuacio de l'espectacle
+    bool teArtista(Artista* a)const {
+        for (int i = 0; i < actuacions.size(); i++) {
+            if (actuacions[i].getArtista() == a) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     // Calcula el preu d'una entrada segons la data i l'edat del comprador.
     float calcularPreuEntrada(int edat) {
 
@@ -262,119 +312,97 @@ public:
             return -1;
         }
 
-        // Comprovem que la data tingui el format DD/MM/AAAA.
-        if (data.length() != 10 || data[2] != '/' || data[5] != '/') {
-            return -1;
+        //Establim preu segons si es cap de setmana o no
+        float preu = 15.0;
+        if (esCapSetmana) {
+            preu = 18.0;
         }
 
-        // Separem el dia, el mes i l'any de la data.
-        int dia = (data[0] - '0') * 10 + (data[1] - '0');
-
-        int mes = (data[3] - '0') * 10 + (data[4] - '0');
-
-        int any = (data[6] - '0') * 1000 +
-            (data[7] - '0') * 100 +
-            (data[8] - '0') * 10 +
-            (data[9] - '0');
-
-        // Comprovem que el mes i el dia estiguin dins dels límits bàsics.
-        if (mes < 1 || mes > 12 || dia < 1 || dia > 31) {
-            return -1;
+        //Ara apliquem descompte segons l'edat del comprador
+        // menor de 10 anys, preu 0 eur
+        if (edat < 10)
+        {
+            preu = 0.0;
         }
 
-        // Valors necessaris per calcular el dia de la setmana.
-        int diesMesos[] = { 0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4 };
-
-        if (mes < 3) {
-            any--;
-        }
-
-        // Calculem el dia de la setmana:
-        // 0 = diumenge i 6 = dissabte.
-        int diaSetmana = (any + any / 4 - any / 100 +
-            any / 400 + diesMesos[mes - 1] + dia) % 7;
-
-        // Preu base: entre setmana 15 € i cap de setmana 18 €.
-        float preu = 15;
-
-        if (diaSetmana == 0 || diaSetmana == 6) {
-            preu = 18;
-        }
-
-        // Apliquem els descomptes segons l'edat.
-        if (edat < 10) {
-            preu = 0;
-        }
-        else if (edat <= 20) {
+        // entre 10 i 20 anys , s'aplica un 25% descompte
+        else if (edat <= 20)
+        {
             preu = preu * 0.75;
         }
-        else if (edat <= 64) {
-            preu = preu;
-        }
-        else {
+        
+        //majors de 65 anys amb 50% descompte
+        else if (edat >= 65)
+        {
             preu = preu * 0.50;
         }
 
         return preu;
     }
 
-    // Gestiona la compra i registra les entrades si hi ha disponibilitat.
-    bool comprarEntrada(int edat, int quantitat) {
-
-        // Comprovem que les dades siguin correctes.
-        if (edat < 0 || quantitat <= 0) {
+    // Apliquem la gestio de la compra d'entrades comprovant si hi ha disponibilitat
+    bool compraEntrada(int edat, int quantitat) {
+        if (edat < 0 ||quantitat <= 0) {
             return false;
         }
 
-        // Comprovem que hi hagi prou entrades disponibles.
         if (quantitat > entradesDisponibles()) {
             return false;
         }
 
-        // Calculem el preu individual segons l'edat.
         float preuEntrada = calcularPreuEntrada(edat);
-
-        if (preuEntrada < 0) {
+        if (preuEntrada < 0)
+        {
             return false;
         }
 
-        // Calculem el preu total de la compra.
         float preuTotal = preuEntrada * quantitat;
 
-        // Identificador automàtic per a cada compra.
-        static int seguentId = 1;
 
-        // Creem l'objecte Entrada amb les dades de la compra.
-        Entrada novaEntrada(seguentId, edat, quantitat, preuTotal);
+        //Aquest es objecte d'Entrada que conté el comptador
 
-        // Afegim la compra i actualitzem les entrades venudes.
+        Entrada novaEntrada(comptadorEntrades, edat, quantitat, preuTotal);
+        
         afegirEntrada(novaEntrada);
         entradesVenudes += quantitat;
+        comptadorEntrades++;
 
         novaEntrada.mostrarEntrada();
-
-        seguentId++;
-
         return true;
+
     }
 
-    // Mostra totes les actuacions de l'espectacle.
+    //Mostrar i executar les actuacions de l'espectacle
     void mostrarActuacions() const {
-
-        cout << "\n----- ACTUACIONS DE " << nom << " -----" << endl;
+        cout << "ACTUACIONS DE: " << nom << endl;
 
         if (actuacions.empty()) {
             cout << "Aquest espectacle encara no te actuacions." << endl;
         }
 
-        // Recorrem el vector per mostrar i executar cada actuació.
         for (int i = 0; i < actuacions.size(); i++) {
-
             cout << "\n" << i + 1 << ". ";
             actuacions[i].executar();
         }
     }
 
+    //Mostrar totes les entrades venudes
+    void mostrarEntradesVenudes() const {
+        cout << "\nHISTORIAL D'ENTRADES DE: " << nom << endl;
+
+        if (entrades.empty()) {
+            cout << "Encara no s'ha venut cap entrada per a aquest espectacle." << endl;
+            return;
+        }
+
+        float recaptacioTotal = 0.0;
+        for (int i = 0; i < entrades.size(); i++) {
+            entrades[i].mostrarEntrada();
+            recaptacioTotal += entrades[i].getPreuTotal();
+        }
+        cout << "TOTAL RECAPTAT: " << recaptacioTotal << " EUR" << endl;
+    }
+       
 };
 
 
