@@ -42,7 +42,7 @@ public:
         nom = n;
     }
     void setEdat(int e) {
-        if (e > 0)
+        if (e > 0) //Comprovem que edat no sigui negativa (-)
             edat = e;
     }
 };
@@ -167,24 +167,19 @@ public:
 class Entrada {
 private:
     int idEntrada;
-    int edatComprador;
     int quantitatEntrades; 
     float preuTotal;
 
 public:
 
     // CONSTRUCTOR
-    Entrada(int id, int edat, int q, float p) : idEntrada(id), edatComprador(edat), quantitatEntrades(q), preuTotal(p) {
+    Entrada(int id, int q, float p) : idEntrada(id), quantitatEntrades(q), preuTotal(p) {
 
     }
 
     // GETTERS
     int getId() const {
         return idEntrada;
-    }
-
-    int getEdatComprador() const {
-        return edatComprador;
     }
 
     int getQuantitatEntrades() const {
@@ -195,10 +190,9 @@ public:
         return preuTotal;
     }
 
-    // mètode que mostra un resum de la compra
+    // mètode que mostra un resum de la venda
     void mostrarEntrada() const {
         cout << " ENTRADA: " << idEntrada << endl;
-        cout << " Edat del comprador: " << edatComprador << endl;
         cout << " Quantitat entrades: " << quantitatEntrades << endl;
         cout << " Preu total: " << preuTotal << " EUR" << endl;
     }
@@ -212,11 +206,10 @@ private:
 
     // dedes bàsiques
     string nom;
-    string descripcio;
     int durada;
     string data;
 
-    // per controlar el preu
+    // per controlar el preu de la entrada
     // un booleà true/false, si es TRUE (cap de setmana) = 18 eur; false (entre setmana) = 15eur.
     bool esCapSetmana;
 
@@ -232,18 +225,15 @@ private:
 public:
 
     // CONSTRUCTOR
-    Espectacle(string n, string d, int du, string dat, bool capSetmana, int c)
-        : nom(n), descripcio(d), durada(du), data(dat), esCapSetmana(capSetmana),
+    //Inicialitzem entradesVeudes a 0 i comptadorEntrades a 1
+    Espectacle(string n, int du, string dat, bool capSetmana, int c)
+        : nom(n), durada(du), data(dat), esCapSetmana(capSetmana),
         capacitatEntrades(c), entradesVenudes(0), comptadorEntrades(1) {
     }
 
     // GETTERS
     string getNom() const {
         return nom;
-    }
-
-    string getDescripcio() const {
-        return descripcio;
     }
 
     int getDurada() const {
@@ -266,18 +256,8 @@ public:
         return entradesVenudes;
     }
 
-    //SETTERS per poder modificar les dades de l'espectacle 
-
-    void setData(string dat, bool capSetmana) {
-        data = dat;
-        esCapSetmana = capSetmana;
-    }
-
-    void setCapacitatEntrades(int c) {
-        //comporvem que abans de modificar l'aformanet, aquest no sigui inferior a les entrades ja venudes
-        if (c >= entradesVenudes) {
-            capacitatEntrades = c;
-        }
+    int getComptadorEntrades() const {
+        return comptadorEntrades;
     }
 
     // Calcula les entrades que encara queden disponibles.
@@ -290,93 +270,26 @@ public:
         actuacions.push_back(a);
     }
 
-    // Afegeix una entrada al vector d'entrades.
+    // Afegim entrada (la que esta creada en el main) i actualitzem els comptadpors
     void afegirEntrada(Entrada e) {
         entrades.push_back(e);
-    }
-
-    //Comprova si un artisat concret participa en alguna actuacio de l'espectacle
-    bool teArtista(Artista* a)const {
-        for (int i = 0; i < actuacions.size(); i++) {
-            if (actuacions[i].getArtista() == a) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    // Calcula el preu d'una entrada segons la data i l'edat del comprador.
-    float calcularPreuEntrada(int edat) {
-
-        if (edat < 0) {
-            return -1;
-        }
-
-        //Establim preu segons si es cap de setmana o no
-        float preu = 15.0;
-        if (esCapSetmana) {
-            preu = 18.0;
-        }
-
-        //Ara apliquem descompte segons l'edat del comprador
-        // menor de 10 anys, preu 0 eur
-        if (edat < 10)
-        {
-            preu = 0.0;
-        }
-
-        // entre 10 i 20 anys , s'aplica un 25% descompte
-        else if (edat <= 20)
-        {
-            preu = preu * 0.75;
-        }
-        
-        //majors de 65 anys amb 50% descompte
-        else if (edat >= 65)
-        {
-            preu = preu * 0.50;
-        }
-
-        return preu;
-    }
-
-    // Apliquem la gestio de la compra d'entrades comprovant si hi ha disponibilitat
-    bool compraEntrada(int edat, int quantitat) {
-        if (edat < 0 ||quantitat <= 0) {
-            return false;
-        }
-
-        if (quantitat > entradesDisponibles()) {
-            return false;
-        }
-
-        float preuEntrada = calcularPreuEntrada(edat);
-        if (preuEntrada < 0)
-        {
-            return false;
-        }
-
-        float preuTotal = preuEntrada * quantitat;
-
-
-        //Aquest es objecte d'Entrada que conté el comptador
-
-        Entrada novaEntrada(comptadorEntrades, edat, quantitat, preuTotal);
-        
-        afegirEntrada(novaEntrada);
-        entradesVenudes += quantitat;
+        entradesVenudes += e.getQuantitatEntrades();
         comptadorEntrades++;
+    }
 
-        novaEntrada.mostrarEntrada();
-        return true;
-
+    // Calcula el preu d'una entrada segons la data (si es cap de setmana o no)
+    float calcularPreuEntrada() const {
+        if (esCapSetmana) {
+            return 18.0;
+        }
+        return 15.0;
     }
 
     //Mostrar i executar les actuacions de l'espectacle
     void mostrarActuacions() const {
         cout << "ACTUACIONS DE: " << nom << endl;
 
-        if (actuacions.empty()) {
+        if (actuacions.size() == 0) {
             cout << "Aquest espectacle encara no te actuacions." << endl;
         }
 
@@ -390,7 +303,7 @@ public:
     void mostrarEntradesVenudes() const {
         cout << "\nHISTORIAL D'ENTRADES DE: " << nom << endl;
 
-        if (entrades.empty()) {
+        if (entrades.size() == 0) {
             cout << "Encara no s'ha venut cap entrada per a aquest espectacle." << endl;
             return;
         }
@@ -414,129 +327,65 @@ private:
 
 public:
 
+    // 1. GESTIONEM ELS ARTISTES
+
     // CONSTRUCTOR
     Circ() {}
 
     // Afegeix un artista al vector d'artistes del circ.
     void afegirArtista(Artista* a) {
-
-        if (a != nullptr) {
-            artistes.push_back(a);
-        }
+        artistes.push_back(a);
     }
 
-    // Elimina un artista mitjançant el seu identificador.
-    // Abans comprova que no participi en cap actuació.
-    bool eliminarArtista(int id) {
+    Artista* getArtista(int posicio) const {
+        return artistes[posicio];
+    }
 
-        // Recorrem el vector d'artistes per trobar l'identificador.
-        for (int i = 0; i < artistes.size(); i++) {
-
-            if (artistes[i]->getId() == id) {
-
-                Artista* artistaEliminar = artistes[i];
-
-                // Recorrem tots els espectacles i les seves actuacions.
-                for (int j = 0; j < espectacles.size(); j++) {
-
-                    for (int k = 0; k < espectacles[j].actuacions.size(); k++) {
-
-                        // Si trobem l'artista, no el podem eliminar.
-                        if (espectacles[j].actuacions[k].getArtista() == artistaEliminar) {
-                            return false;
-                        }
-                    }
-                }
-
-                // Si no participa en cap actuació, l'eliminem del vector.
-                artistes.erase(artistes.begin() + i);
-
-                return true;
+    void mostrarArtistes() const {
+        cout << "Artistes del circ: " << endl;
+        if (artistes.size() == 0) {
+            cout << "No hi ha artistes. " << endl;
+        }
+        else {
+            for (int i = 0; i < artistes.size(); i++) {
+                cout << "ID: " << artistes[i]->getId()
+                    << " Nom: " << artistes[i]->getNom()
+                    << " Edat: " << artistes[i]->getEdat() << endl;
             }
         }
-
-        // Retorna false si no s'ha trobat l'artista.
-        return false;
     }
 
-    // Cerca un artista pel seu nom.
-    Artista* cercarArtista(string nom) {
+    // 2. GESTIONEM ESPECTACLE
 
-        for (int i = 0; i < artistes.size(); i++) {
-
-            if (artistes[i]->getNom() == nom) {
-                return artistes[i];
-            }
-        }
-
-        return nullptr;
-    }
 
     // Afegeix un espectacle al vector d'espectacles.
     void afegirEspectacle(Espectacle e) {
         espectacles.push_back(e);
     }
 
-    // Elimina un espectacle mitjançant el seu nom.
-    bool eliminarEspectacle(string nom) {
-
-        for (int i = 0; i < espectacles.size(); i++) {
-
-            if (espectacles[i].getNom() == nom) {
-                espectacles.erase(espectacles.begin() + i);
-                return true;
-            }
-        }
-
-        return false;
+    //coooomeeentarrr qye es
+    Espectacle& getEspectacle(int posicio) {
+        return espectacles[posicio];
     }
 
-    // Cerca un espectacle pel seu nom.
-    Espectacle* cercarEspectacle(string nom) {
-
-        for (int i = 0; i < espectacles.size(); i++) {
-
-            if (espectacles[i].getNom() == nom) {
-                return &espectacles[i];
-            }
-        }
-
-        return nullptr;
-    }
-
-    // Mostra la informació de tots els artistes del circ.
-    void mostrarArtistes() const {
-
-        cout << "\n----- ARTISTES DEL CIRC -----" << endl;
-
-        for (int i = 0; i < artistes.size(); i++) {
-
-            cout << "\nNom: " << artistes[i]->getNom() << endl;
-            cout << "Edat: " << artistes[i]->getEdat() << endl;
-            cout << "ID: " << artistes[i]->getId() << endl;
-        }
-    }
 
     // Mostra els espectacles, les dates i les entrades disponibles.
-    void mostrarEspectacles() const {
 
-        cout << "\n----- ESPECTACLES DISPONIBLES -----" << endl;
 
-        if (espectacles.empty()) {
-            cout << "No hi ha espectacles disponibles." << endl;
-        }
 
-        // Recorrem el vector per mostrar cada espectacle.
-        for (int i = 0; i < espectacles.size(); i++) {
 
-            cout << "\n" << i + 1 << ". "
-                << espectacles[i].getNom() << endl;
 
-            cout << "Data: "
-                << espectacles[i].getData() << endl;
 
-            cout << "Entrades disponibles: "
-                << espectacles[i].entradesDisponibles() << endl;
+    //Poder eliminar un espectacle!!!!
+
+
+
+
+
+    // DESTRUCTOR DE CIRC
+    ~Circ() {
+        for (int i = 0; i < artistes.size(); i++) {
+            delete artistes[i];
         }
     }
 
