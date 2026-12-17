@@ -37,12 +37,12 @@ public:
         return id;
     }
 
-    //SETTERS, per poder modificar la info de l'artista des del main
+    // SETTERS, per poder modificar la info de l'artista des del main
     void setNom(string n) {
         nom = n;
     }
     void setEdat(int e) {
-        if (e > 0) //Comprovem que edat no sigui negativa (-)
+        if (e > 0) // Comprovem que edat no sigui negativa (-)
             edat = e;
     }
 };
@@ -65,25 +65,26 @@ public:
         return tipusPallasso;
     }
 
-    //SETTER
+    // SETTER
     void setTipusPallasso(string tP) {
         tipusPallasso = tP;
     }
 
     // POLIMORFISME override = sobreescriu
     void executarActuacio() const override {
+        string text = "Soc el pallasso " + nom + " i faig una actuacio de tipus " + tipusPallasso + "!";
+        string linia = string(text.size() + 2, '-');
 
         cout << "\n--------------------------------------------------------------------" << endl;
         cout << "|                BENVINGUTS I BENVINGUDES AL CIRC!                 |" << endl;
         cout << "--------------------------------------------------------------------" << endl;
-        cout << "           /\\               " << endl;
-        cout << "          /  \\              " << endl;
-        cout << "        _(____)_            " << endl;
-        cout << "       (  o  o  )           " << endl;
-        cout << "      *(   ()   )*          " << endl;
+        cout << "           /\\              ." << linia << "." << endl;
+        cout << "          /  \\             | " << text << " |" << endl;
+        cout << "        _(____)_          / '" << linia << "'" << endl;
+        cout << "       (  o  o  )        / " << endl;
+        cout << "      *(   ()   )*         " << endl;
         cout << "        \\ \\__/ /            " << endl;
         cout << "         '----'             " << endl;
-        cout << "Soc el pallasso " << nom << " i faig una actuacio de tipus " << tipusPallasso << "!" << endl;
     }
 };
 
@@ -105,7 +106,7 @@ public:
         return objectesMalabars;
     }
 
-    //SETTER
+    // SETTER
     void setObjectesMalabars(string oM) {
         objectesMalabars = oM;
     }
@@ -116,13 +117,16 @@ public:
         cout << "\n--------------------------------------------------------------------" << endl;
         cout << "|                BENVINGUTS I BENVINGUDES AL CIRC!                 |" << endl;
         cout << "--------------------------------------------------------------------" << endl;
-        cout << "           /\\               " << endl;
-        cout << "          /  \\              " << endl;
-        cout << "        _(____)_            " << endl;
-        cout << "       (  o  o  )           " << endl;
-        cout << "      *(   ()   )*          " << endl;
-        cout << "        \\ \\__/ /            " << endl;
-        cout << "         '----'             " << endl;
+        cout << "           o   o   o        " << endl;
+        cout << "         o           o      " << endl;
+        cout << "       o      /\\       o    " << endl;
+        cout << "             /  \\           " << endl;
+        cout << "           _(____)_         " << endl;
+        cout << "          (  o  o  )        " << endl;
+        cout << "    \\    *(   ()   )*    /  " << endl;
+        cout << "     \\     \\ \\__/ /     /   " << endl;
+        cout << "      \\     '----'     /    " << endl;
+        cout << "       '--------------'     " << endl;
         cout << "Soc el malabarista " << nom << " i faig malabars amb " << objectesMalabars << "!" << endl;
     }
 };
@@ -158,7 +162,7 @@ public:
 
         cout << "Actuacio: " << nom << endl;
         artista->executarActuacio();
-        
+
     }
 };
 
@@ -167,7 +171,7 @@ public:
 class Entrada {
 private:
     int idEntrada;
-    int quantitatEntrades; 
+    int quantitatEntrades;
     float preuTotal;
 
 public:
@@ -204,7 +208,7 @@ public:
 class Espectacle {
 private:
 
-    // dedes bàsiques
+    // dades bàsiques
     string nom;
     int durada;
     string data;
@@ -213,19 +217,19 @@ private:
     // un booleà true/false, si es TRUE (cap de setmana) = 18 eur; false (entre setmana) = 15eur.
     bool esCapSetmana;
 
-    //per al control de l'aforamnet
+    // per al control de l'aforament
     int capacitatEntrades; // num de butaques totals que te la carpa
     int entradesVenudes; // quantes butaques s'han venut (comença a 0)
     int comptadorEntrades; // contador que posa numero de tiquet a cada entrada venuda. (comença amb 1)
 
     // COMPOSICIO 1 : n
     vector<Actuacio> actuacions; // llista de les actuacions que es fan en cada espectacle
-    vector<Entrada> entrades; // llista de totes les entrades veudes en l'espectacle
+    vector<Entrada> entrades; // llista de totes les entrades venudes en l'espectacle
 
 public:
 
     // CONSTRUCTOR
-    //Inicialitzem entradesVeudes a 0 i comptadorEntrades a 1
+    // Inicialitzem entradesVenudes a 0 i comptadorEntrades a 1
     Espectacle(string n, int du, string dat, bool capSetmana, int c)
         : nom(n), durada(du), data(dat), esCapSetmana(capSetmana),
         capacitatEntrades(c), entradesVenudes(0), comptadorEntrades(1) {
@@ -270,7 +274,7 @@ public:
         actuacions.push_back(a);
     }
 
-    // Afegim entrada (la que esta creada en el main) i actualitzem els comptadpors
+    // Afegim entrada (la que esta creada en el main) i actualitzem els comptadors
     void afegirEntrada(Entrada e) {
         entrades.push_back(e);
         entradesVenudes += e.getQuantitatEntrades();
@@ -285,7 +289,7 @@ public:
         return 15.0;
     }
 
-    //Mostrar i executar les actuacions de l'espectacle
+    // Mostrar i executar les actuacions de l'espectacle
     void mostrarActuacions() const {
         cout << "ACTUACIONS DE: " << nom << endl;
 
@@ -294,12 +298,13 @@ public:
         }
 
         for (int i = 0; i < actuacions.size(); i++) {
-            cout << "\n" << i + 1 << ". ";
+            cout << "\n" << i + 1 << ". " << actuacions[i].getNom()
+                << " (a carrec de " << actuacions[i].getArtista()->getNom() << ")" << endl;
             actuacions[i].executar();
         }
     }
 
-    //Mostrar totes les entrades venudes
+    // Mostrar totes les entrades venudes
     void mostrarEntradesVenudes() const {
         cout << "\nHISTORIAL D'ENTRADES DE: " << nom << endl;
 
@@ -315,7 +320,7 @@ public:
         }
         cout << "TOTAL RECAPTAT: " << recaptacioTotal << " EUR" << endl;
     }
-       
+
 };
 
 
@@ -326,13 +331,10 @@ private:
     vector<Artista*> artistes;
 
 public:
-
-    // 1. GESTIONEM ELS ARTISTES
-
     // CONSTRUCTOR
     Circ() {}
 
-    // Afegeix un artista al vector d'artistes del circ.
+    // 1. GESTIONEM ELS ARTISTES
     void afegirArtista(Artista* a) {
         artistes.push_back(a);
     }
@@ -341,46 +343,69 @@ public:
         return artistes[posicio];
     }
 
+    int getNumArtistes() const {
+        return artistes.size();
+    }
+
     void mostrarArtistes() const {
         cout << "Artistes del circ: " << endl;
         if (artistes.size() == 0) {
-            cout << "No hi ha artistes. " << endl;
+            cout << "No hi ha artistes." << endl;
         }
         else {
             for (int i = 0; i < artistes.size(); i++) {
-                cout << "ID: " << artistes[i]->getId()
+                cout << i + 1 << ". ID: " << artistes[i]->getId()
                     << " Nom: " << artistes[i]->getNom()
                     << " Edat: " << artistes[i]->getEdat() << endl;
             }
         }
     }
 
-    // 2. GESTIONEM ESPECTACLE
-
-
-    // Afegeix un espectacle al vector d'espectacles.
+    // 2. GESTIONEM ESPECTACLES
     void afegirEspectacle(Espectacle e) {
         espectacles.push_back(e);
     }
 
-    //coooomeeentarrr qye es
     Espectacle& getEspectacle(int posicio) {
         return espectacles[posicio];
     }
 
+    int getNumEspectacles() const {
+        return espectacles.size();
+    }
 
-    // Mostra els espectacles, les dates i les entrades disponibles.
+    void mostrarEspectacles() const {
+        cout << "Espectacles disponibles: " << endl;
+        if (espectacles.size() == 0) {
+            cout << "No hi ha espectacles disponibles." << endl;
+        }
+        else {
+            for (int i = 0; i < espectacles.size(); i++) {
+                cout << i + 1 << ". " << espectacles[i].getNom()
+                    << " | Preu: " << espectacles[i].calcularPreuEntrada() << " EUR"
+                    << " (" << (espectacles[i].getEsCapSetmana() ? "Cap de setmana" : "Entre setmana") << ")"
+                    << " | Data: " << espectacles[i].getData()
+                    << " | Durada: " << espectacles[i].getDurada() << " min"
+                    << " | Aforament: " << espectacles[i].getEntradesVenudes() << "/" << espectacles[i].getCapacitatEntrades()
+                    << " | Lliures: " << espectacles[i].entradesDisponibles() << endl;
+            }
+        }
+    }
 
-
-
-
-
-
-    //Poder eliminar un espectacle!!!!
-
-
-
-
+    void eliminarEspectacle(int posicio) {
+        if (posicio < 0 || posicio >= espectacles.size()) {
+            cout << "Posicio no valida." << endl;
+            return;
+        }
+        vector<Espectacle> nousEspectacles;
+        for (int i = 0; i < espectacles.size(); i++) {
+            if (i != posicio) {
+                nousEspectacles.push_back(espectacles[i]);
+            }
+        }
+        espectacles = nousEspectacles;
+        cout << "Espectacle eliminat correctament." << endl;
+    }
 
     // DESTRUCTOR DE CIRC
     ~Circ() {
@@ -388,226 +413,272 @@ public:
             delete artistes[i];
         }
     }
-
 };
 
 
-// MAIN
-// Inicialitzem el circ amb artistes i espectacles abans de mostrar el menú.
-// L'usuari només pot consultar els espectacles i comprar entrades.
 int main() {
-
-    // Creem el circ.
     Circ circ;
+    // 1. DADES INICIALS DE PROVA (carregades d'inici)
+    Artista* a1 = new Pallasso("Pepet", 35, 1, "Humor blanc");
+    Artista* a2 = new Malabarista("Joaquina", 28, 2, "Pilotes");
+    Artista* a3 = new Pallasso("Tonet", 42, 3, "Humor absurd");
+    Artista* a4 = new Malabarista("Popi", 32, 4, "Aros");
 
-    // Creem els artistes.
-    Artista* artista1 = new Pallasso("Pepet", 35, 1, "Humor blanc");
+    circ.afegirArtista(a1);
+    circ.afegirArtista(a2);
+    circ.afegirArtista(a3);
+    circ.afegirArtista(a4);
 
-    Artista* artista2 = new Malabarista("Joaquina", 28, 2, "Pilotes");
+    Espectacle esp1("GranCirc", 90, "20/12/2026", true, 100);
+    esp1.afegirActuacio(Actuacio("HumorPepet", a1));
+    esp1.afegirActuacio(Actuacio("Malabars", a2));
 
-    Artista* artista3 = new Pallasso("Tonet", 42, 3, "Humor absurd");
+    Espectacle esp2("NitEstrelles", 75, "23/12/2026", false, 80);
+    esp2.afegirActuacio(Actuacio("Bromes", a3));
+    esp2.afegirActuacio(Actuacio("MalabarsLlum", a2));
+    esp2.afegirActuacio(Actuacio("Malabars amb aros", a4));
 
-    Artista* artista4 = new Malabarista("Popi", 32, 4, "Aros");
-
-    // Afegim els artistes al circ.
-    circ.afegirArtista(artista1);
-    circ.afegirArtista(artista2);
-    circ.afegirArtista(artista3);
-    circ.afegirArtista(artista4);
-
-
-    Espectacle espectacle1(
-        "GranCirc",
-        "Un espectacle ple de riures i malabars",
-        90,
-        "20/12/2026",
-        100
-   
-    );
-
-    // Afegim les actuacions del primer espectacle.
-    espectacle1.afegirActuacio(
-        Actuacio("HumorPepet", artista1)
-    );
-
-    espectacle1.afegirActuacio(
-        Actuacio("Malabars", artista2)
-    );
+    circ.afegirEspectacle(esp1);
+    circ.afegirEspectacle(esp2);
 
 
-    Espectacle espectacle2(
-        "NitEstrelles",
-        "Una nit plena de sorpreses i diversio",
-        75,
-        "26/12/2026",
-        80
-    );
-
-    // Afegim les actuacions del segon espectacle.
-    espectacle2.afegirActuacio(
-        Actuacio("Bromes", artista3)
-    );
-
-    espectacle2.afegirActuacio(
-        Actuacio("MalabarsLlum", artista2)
-    );
-
-    // Afegim Popi a una nova actuació de malabars amb aros.
-    espectacle2.afegirActuacio(
-        Actuacio("Malabars amb aros", artista4)
-    );
-
-
-    // Afegim els espectacles al circ.
-    circ.afegirEspectacle(espectacle1);
-    circ.afegirEspectacle(espectacle2);
-
-
-    // MENU DE L'ESPECTADOR
+    // 2. MENÚ DE TAQUILLA
     int opcio;
-
-    // El bucle do-while repeteix el menú fins que l'usuari selecciona 0.
     do {
-
-        cout << "\n====================================" << endl;
-        cout << "          CIRC FANTASIA" << endl;
-        cout << "====================================" << endl;
-
-        cout << "1. Consultar espectacles disponibles" << endl;
-        cout << "2. Consultar informacio d'un espectacle" << endl;
-        cout << "3. Consultar les actuacions" << endl;
-        cout << "4. Comprar entrades" << endl;
+        cout << "\n=== TAQUILLA DEL CIRC ===" << endl;
+        cout << "1. Veure espectacles i actuacions" << endl;
+        cout << "2. Vendre entrades" << endl;
+        cout << "3. Veure entrades venudes d'un espectacle" << endl;
+        cout << "4. Afegir nou artista" << endl;
+        cout << "5. Modificar nom o edat d'un artista" << endl;
+        cout << "6. Crear nou espectacle" << endl;
+        cout << "7. Afegir actuacio a un espectacle" << endl;
+        cout << "8. Eliminar espectacle" << endl;
         cout << "0. Sortir" << endl;
+        cout << "Tria una opcio: ";
 
-        cout << "\nSelecciona una opcio: ";
-        cin >> opcio;
+        cin >> opcio; cout << "\n";
 
-        // El switch executa una acció diferent segons l'opció seleccionada.
-        switch (opcio) {
-
-        case 1: {
-
-            // Mostrem tots els espectacles disponibles.
+        if (opcio == 1) {
             circ.mostrarEspectacles();
-
-            break;
-        }
-
-        case 2: {
-
-            string nomEspectacle;
-
-            cout << "\nIntrodueix el nom de l'espectacle (GranCirc o NitEstrelles): ";
-            cin >> nomEspectacle;
-
-            // Cerquem l'espectacle i comprovem si existeix.
-            Espectacle* e = circ.cercarEspectacle(nomEspectacle);
-
-            if (e != nullptr) {
-
-                cout << "\n----- INFORMACIO DE L'ESPECTACLE -----" << endl;
-
-                cout << "Nom: " << e->getNom() << endl;
-                cout << "Descripcio: " << e->getDescripcio() << endl;
-                cout << "Durada: " << e->getDurada() << " minuts" << endl;
-                cout << "Data: " << e->getData() << endl;
-
-                cout << "Capacitat: "
-                    << e->getCapacitatEntrades() << endl;
-
-                cout << "Entrades venudes: "
-                    << e->getEntradesVenudes() << endl;
-
-                cout << "Entrades disponibles: "
-                    << e->entradesDisponibles() << endl;
-            }
-            else {
-
-                cout << "\nNo s'ha trobat aquest espectacle." << endl;
-            }
-
-            break;
-        }
-
-        case 3: {
-
-            string nomEspectacle;
-
-            cout << "\nIntrodueix el nom de l'espectacle (GranCirc o NitEstrelles): ";
-            cin >> nomEspectacle;
-
-            // Cerquem l'espectacle per poder mostrar les seves actuacions.
-            Espectacle* e = circ.cercarEspectacle(nomEspectacle);
-
-            if (e != nullptr) {
-                e->mostrarActuacions();
-            }
-            else {
-                cout << "\nNo s'ha trobat aquest espectacle." << endl;
-            }
-
-            break;
-        }
-
-        case 4: {
-
-            string nomEspectacle;
-            int edat;
-            int quantitat;
-
-            cout << "\nIntrodueix el nom de l'espectacle (GranCirc i NitEstrelles): ";
-            cin >> nomEspectacle;
-
-            // Cerquem l'espectacle abans de començar la compra.
-            Espectacle* e = circ.cercarEspectacle(nomEspectacle);
-
-            if (e != nullptr) {
-
-                cout << "\nEdat del comprador: ";
-                cin >> edat;
-
-                cout << "Quantitat d'entrades: ";
-                cin >> quantitat;
-
-                // Intentem realitzar la compra.
-                // Si retorna false, mostrem un missatge d'error.
-                if (!e->comprarEntrada(edat, quantitat)) {
-
-                    cout << "\nNo s'ha pogut realitzar la compra." << endl;
-                    cout << "Comprova les dades o la disponibilitat." << endl;
+            if (circ.getNumEspectacles() > 0) {
+                int num;
+                cout << "Numero de l'espectacle per veure les actuacions (0 per tornar): ";
+                cin >> num;
+                if (num >= 1 && num <= circ.getNumEspectacles()) {
+                    circ.getEspectacle(num - 1).mostrarActuacions();
                 }
             }
-            else {
-                cout << "\nNo s'ha trobat aquest espectacle." << endl;
+        }
+        else if (opcio == 2) {
+            circ.mostrarEspectacles();
+            if (circ.getNumEspectacles() > 0) {
+                int num, quantitat;
+                cout << "Numero de l'espectacle: ";
+                cin >> num;
+                if (num >= 1 && num <= circ.getNumEspectacles()) {
+                    Espectacle& esp = circ.getEspectacle(num - 1);
+                    cout << "Entrades disponibles: " << esp.entradesDisponibles() << endl;
+                    cout << "Quantes entrades vol el client? ";
+                    cin >> quantitat;
+
+                    if (quantitat > 0 && quantitat <= esp.entradesDisponibles()) {
+                        int ambDescompte;
+                        cout << "Quantes d'aquestes entrades son per a menors d'edat o majors de 65 anys (25% dte.)? ";
+                        cin >> ambDescompte;
+
+                        if (ambDescompte >= 0 && ambDescompte <= quantitat) {
+                            int normals = quantitat - ambDescompte;
+                            float preuUnitari = esp.calcularPreuEntrada();
+                            float preuDescompte = preuUnitari * 0.75; // 25% de descompte
+                            float totalNormal = normals * preuUnitari;
+                            float totalDescompte = ambDescompte * preuDescompte;
+                            float preuTotal = totalNormal + totalDescompte;
+                            int id = esp.getComptadorEntrades();
+
+                            Entrada e(id, quantitat, preuTotal);
+                            esp.afegirEntrada(e);
+
+                            cout << "Venda feta! Total a cobrar: " << preuTotal << " EUR" << endl;
+                            cout << "\n======================================" << endl;
+                            cout << "         TIQUET DEL CIRC" << endl;
+                            cout << "======================================" << endl;
+                            cout << " N. Tiquet:   #" << e.getId() << endl;
+                            cout << " Espectacle:  " << esp.getNom() << endl;
+                            cout << " Data:        " << esp.getData() << endl;
+                            cout << " Entrades:    " << quantitat << endl;
+                            cout << "  - Normals:  " << normals << " x " << preuUnitari << " EUR" << endl;
+                            if (ambDescompte > 0) {
+                                cout << "  - Amb dte.: " << ambDescompte << " x " << preuDescompte << " EUR (-25%)" << endl;
+                            }
+                            cout << " Total:       " << preuTotal << " EUR" << endl;
+                            cout << "--------------------------------------" << endl;
+                            cout << " ||| | || ||| | || | ||| || | ||| ||" << endl;
+                            cout << " ||| | || ||| | || | ||| || | ||| ||" << endl;
+                            cout << "       000" << e.getId() << " 2026 " << quantitat << "001" << endl;
+                            cout << "======================================" << endl;
+                        }
+                        else {
+                            cout << "Error: el nombre d'entrades amb descompte no pot superar el total." << endl;
+                        }
+                    }
+                    else {
+                        cout << "Error: quantitat incorrecta o no queden prou entrades." << endl;
+                    }
+                }
+                else {
+                    cout << "Espectacle no valid." << endl;
+                }
             }
-
-            break;
         }
-
-        case 0: {
-
-            cout << "\nGracies per visitar el Circ Fantasia!" << endl;
-
-            break;
+        else if (opcio == 3) {
+            circ.mostrarEspectacles();
+            if (circ.getNumEspectacles() > 0) {
+                int num;
+                cout << "Numero de l'espectacle: ";
+                cin >> num;
+                if (num >= 1 && num <= circ.getNumEspectacles()) {
+                    circ.getEspectacle(num - 1).mostrarEntradesVenudes();
+                }
+                else {
+                    cout << "Espectacle no valid." << endl;
+                }
+            }
         }
+        else if (opcio == 4) {
+            int tipus, id, edat;
+            string nom, extra;
+            cout << "Tipus (1 = Pallasso, 2 = Malabarista): ";
+            cin >> tipus;
+            cout << "ID numeric: ";
+            cin >> id;
+            cout << "Nom (sense espais): ";
+            cin >> nom;
+            cout << "Edat: ";
+            cin >> edat;
 
-        default: {
-
-            cout << "\nOpcio incorrecta. Torna-ho a provar." << endl;
-
-            break;
+            if (tipus == 1) {
+                cout << "Tipus d'humor: ";
+                cin >> extra;
+                circ.afegirArtista(new Pallasso(nom, edat, id, extra));
+                cout << "Pallasso afegit!" << endl;
+            }
+            else if (tipus == 2) {
+                cout << "Objecte de malabars: ";
+                cin >> extra;
+                circ.afegirArtista(new Malabarista(nom, edat, id, extra));
+                cout << "Malabarista afegit!" << endl;
+            }
+            else {
+                cout << "Tipus no valid." << endl;
+            }
         }
+        else if (opcio == 5) {
+            circ.mostrarArtistes();
+            if (circ.getNumArtistes() > 0) {
+                int num, camp;
+                cout << "Numero de l'artista a modificar: ";
+                cin >> num;
+                if (num >= 1 && num <= circ.getNumArtistes()) {
+                    cout << "Que vols modificar? (1 = Nom, 2 = Edat): ";
+                    cin >> camp;
+                    if (camp == 1) {
+                        string nouNom;
+                        cout << "Nou nom (sense espais): ";
+                        cin >> nouNom;
+                        circ.getArtista(num - 1)->setNom(nouNom);
+                        cout << "Nom modificat!" << endl;
+                    }
+                    else if (camp == 2) {
+                        int novaEdat;
+                        cout << "Nova edat: ";
+                        cin >> novaEdat;
+                        circ.getArtista(num - 1)->setEdat(novaEdat);
+                        cout << "Edat modificada!" << endl;
+                    }
+                    else {
+                        cout << "Opcio no valida." << endl;
+                    }
+                }
+                else {
+                    cout << "Artista no valid." << endl;
+                }
+            }
+        }
+        else if (opcio == 6) {
+            string nom, data;
+            int durada, capacitat, capSetmana;
+            cout << "Nom de l'espectacle (sense espais): ";
+            cin >> nom;
+            cout << "Durada (minuts): ";
+            cin >> durada;
+            cout << "Data (ex: 30/12/2026): ";
+            cin >> data;
+            cout << "Es cap de setmana? (1 = Si, 0 = No): ";
+            cin >> capSetmana;
+            cout << "Capacitat de la carpa: ";
+            cin >> capacitat;
 
+            Espectacle nou(nom, durada, data, (capSetmana == 1), capacitat);
+            circ.afegirEspectacle(nou);
+            cout << "Espectacle creat!" << endl;
+        }
+        else if (opcio == 7) {
+            if (circ.getNumEspectacles() == 0 || circ.getNumArtistes() == 0) {
+                cout << "Cal tenir com a minim un espectacle i un artista." << endl;
+            }
+            else {
+                // 1. Triem l'espectacle
+                circ.mostrarEspectacles();
+                int numEsp;
+                cout << "Numero de l'espectacle: ";
+                cin >> numEsp;
+
+                if (numEsp >= 1 && numEsp <= circ.getNumEspectacles()) {
+                    // 2. Triem l'artista
+                    circ.mostrarArtistes();
+                    int numArt;
+                    cout << "Numero de l'artista que fara l'actuacio: ";
+                    cin >> numArt;
+
+                    if (numArt >= 1 && numArt <= circ.getNumArtistes()) {
+                        string nomAct;
+                        cout << "Nom de l'actuacio (sense espais): ";
+                        cin >> nomAct;
+
+                        // 3. Creem l'actuacio amb el punter de l'artista i l'afegim a l'espectacle
+                        Artista* a = circ.getArtista(numArt - 1);
+                        Actuacio novaAct(nomAct, a);
+                        circ.getEspectacle(numEsp - 1).afegirActuacio(novaAct);
+
+                        cout << "Actuacio afegida correctament a l'espectacle!" << endl;
+                    }
+                    else {
+                        cout << "Artista no valid." << endl;
+                    }
+                }
+                else {
+                    cout << "Espectacle no valid." << endl;
+                }
+            }
+        }
+        else if (opcio == 8) {
+            circ.mostrarEspectacles();
+            if (circ.getNumEspectacles() > 0) {
+                int num;
+                cout << "Numero de l'espectacle a eliminar: ";
+                cin >> num;
+                circ.eliminarEspectacle(num - 1);
+            }
+        }
+        else if (opcio == 0) {
+            cout << "Tancant la taquilla. Fins aviat!" << endl;
+        }
+        else {
+            cout << "Opcio no valida." << endl;
         }
 
     } while (opcio != 0);
-
-
-    // Alliberem la memoria dels artistes creats amb new.
-    delete artista1;
-    delete artista2;
-    delete artista3;
-    delete artista4;
 
     return 0;
 }
